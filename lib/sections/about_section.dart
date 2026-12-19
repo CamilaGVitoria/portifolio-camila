@@ -201,6 +201,7 @@ class AboutSection extends StatelessWidget {
             _buildSkillChip(context, "HTML / CSS"),
             _buildSkillChip(context, "Tailwind"),
             _buildSkillChip(context, "Git / GitHub"),
+            _buildSkillChip(context, "Figma"),
           ],
         ),
         const SizedBox(height: 48),

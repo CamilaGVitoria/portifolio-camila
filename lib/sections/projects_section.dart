@@ -150,6 +150,18 @@ class ProjectsSection extends StatelessWidget {
                       _ProjectCard(
                         cardWidth: cardWidth,
                         isMobile: columns == 1,
+                        title: "O Matemático",
+                        description: isEnglish
+                            ? "Educational math platform featuring real SAEGO and ENEM practice exams, logic games, and rankings to track student progress."
+                            : "Plataforma educacional de matemática com simulados reais do SAEGO e do ENEM, jogos de raciocínio e rankings para acompanhar a evolução dos estudantes.",
+                        linkText: "omatematico.net.br",
+                        url: "https://www.omatematico.net.br",
+                        icon: Icons.calculate_rounded,
+                        previewImage: "assets/images/projects/omatematico.jpg",
+                      ),
+                      _ProjectCard(
+                        cardWidth: cardWidth,
+                        isMobile: columns == 1,
                         title: isEnglish ? "New Solutions" : "Novas Soluções",
                         description: isEnglish
                             ? "Modern interfaces and responsive applications are currently being structured. Development never stops."
@@ -225,6 +237,9 @@ class _ProjectCardState extends State<_ProjectCard> {
               : Matrix4.identity(),
           decoration: BoxDecoration(
             color: colorScheme.surface,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          foregroundDecoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: showHover
@@ -353,75 +368,80 @@ class _ProjectCardState extends State<_ProjectCard> {
   Widget _buildHeader(ColorScheme colorScheme, bool showHover) {
     return SizedBox(
       height: 150,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          if (widget.previewImage != null)
-            AnimatedScale(
-              scale: showHover ? 1.06 : 1.0,
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeOut,
-              child: Image.asset(
-                widget.previewImage!,
-                fit: BoxFit.cover,
-                alignment: Alignment.topCenter,
-                filterQuality: FilterQuality.medium,
-                semanticLabel: 'Preview de ${widget.title}',
+      child: ClipRect(
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (widget.previewImage != null)
+              ClipRect(
+                child: AnimatedScale(
+                  scale: showHover ? 1.06 : 1.0,
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.easeOut,
+                  child: Image.asset(
+                    widget.previewImage!,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.topCenter,
+                    filterQuality: FilterQuality.medium,
+                    semanticLabel: 'Preview de ${widget.title}',
+                  ),
+                ),
+              )
+            else
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      colorScheme.primary.withValues(alpha: 0.18),
+                      colorScheme.surface,
+                    ],
+                  ),
+                ),
               ),
-            )
-          else
+            // Overlay para garantir legibilidade do ícone e título e evitar fresta de subpixel
             DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: const [0.0, 0.5, 0.9, 1.0],
                   colors: [
-                    colorScheme.primary.withValues(alpha: 0.18),
+                    Colors.black.withValues(alpha: 0.1),
+                    colorScheme.surface.withValues(alpha: 0.72),
+                    colorScheme.surface,
                     colorScheme.surface,
                   ],
                 ),
               ),
             ),
-          // Overlay para garantir legibilidade do ícone e título
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                stops: const [0.0, 0.55, 1.0],
-                colors: [
-                  Colors.black.withValues(alpha: 0.1),
-                  colorScheme.surface.withValues(alpha: 0.7),
-                  colorScheme.surface,
+            Positioned(
+              left: 24,
+              right: 24,
+              bottom: 8,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(widget.icon, color: colorScheme.primary, size: 32),
+                  const SizedBox(height: 10),
+                  Text(
+                    widget.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                      shadows: [Shadow(color: Colors.black54, blurRadius: 8)],
+                    ),
+                  ),
                 ],
               ),
             ),
-          ),
-          Positioned(
-            left: 24,
-            right: 24,
-            bottom: 8,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(widget.icon, color: colorScheme.primary, size: 32),
-                const SizedBox(height: 10),
-                Text(
-                  widget.title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                    shadows: [Shadow(color: Colors.black54, blurRadius: 8)],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
